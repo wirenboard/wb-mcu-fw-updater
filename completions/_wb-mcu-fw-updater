@@ -8,7 +8,7 @@
 # See also: https://github.com/zsh-users/zsh-completions/blob/master/zsh-completions-howto.org
 
 
-_shtab_wb_common_commands() {
+_shtab_wb_mcu_fw_updater_commands() {
   local _commands=(
     flash-file:'Directly flash firmware file'
     recover:'Restore the latest firmware on stuck in bootloader device.'
@@ -21,14 +21,14 @@ _shtab_wb_common_commands() {
   _describe 'wb-mcu-fw-updater commands' _commands
 }
 
-_shtab_wb_common_options=(
+_shtab_wb_mcu_fw_updater_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_defaults_added=0
+_shtab_wb_mcu_fw_updater_defaults_added=0
 
-_shtab_wb_common_flash_file_options=(
+_shtab_wb_mcu_fw_updater_flash_file_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   "--conn-settings[Connection settings to communicate with alive device (Default\: 9600N2)]:<connection_settings_str>:"
   {-u,--erase-uart}"[Erase device\'s uart settings\? (Default\: False)]"
@@ -44,9 +44,9 @@ _shtab_wb_common_flash_file_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_flash_file_defaults_added=0
+_shtab_wb_mcu_fw_updater_flash_file_defaults_added=0
 
-_shtab_wb_common_recover_options=(
+_shtab_wb_mcu_fw_updater_recover_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   "--fw-sig[Force specify device\'s firmware signature. (Default\: None)]:<fw_signature>:"
   "--restore-defaults[Erase all device\'s settings during flashing. (Default\: False)]"
@@ -60,9 +60,9 @@ _shtab_wb_common_recover_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_recover_defaults_added=0
+_shtab_wb_mcu_fw_updater_recover_defaults_added=0
 
-_shtab_wb_common_recover_all_options=(
+_shtab_wb_mcu_fw_updater_recover_all_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   {-T,--min-response-timeout}"[Minimal modbus response timeout. Actual response timeout is\: MAX(min_response_timeout, wb-mqtt-serial\'s response timeouts) (Default\: 0.5)]:<minimal_response_timeout>:"
   {-f,--force}"[Force updating all devices and answer \"Yes\" to all questions. (Default\: False)]"
@@ -72,9 +72,9 @@ _shtab_wb_common_recover_all_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_recover_all_defaults_added=0
+_shtab_wb_mcu_fw_updater_recover_all_defaults_added=0
 
-_shtab_wb_common_update_all_options=(
+_shtab_wb_mcu_fw_updater_update_all_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   "--allow-downgrade[Firmware versions could be downgraded. (Default\: False)]"
   {-T,--min-response-timeout}"[Minimal modbus response timeout. Actual response timeout is\: MAX(min_response_timeout, wb-mqtt-serial\'s response timeouts) (Default\: 0.5)]:<minimal_response_timeout>:"
@@ -85,9 +85,9 @@ _shtab_wb_common_update_all_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_update_all_defaults_added=0
+_shtab_wb_mcu_fw_updater_update_all_defaults_added=0
 
-_shtab_wb_common_update_bl_options=(
+_shtab_wb_mcu_fw_updater_update_bl_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   {-f,--force}"[Force updating all devices and answer \"Yes\" to all questions. (Default\: False)]"
   "--debug[Setting the least loglevel. (Default\: None)]"
@@ -101,9 +101,9 @@ _shtab_wb_common_update_bl_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_update_bl_defaults_added=0
+_shtab_wb_mcu_fw_updater_update_bl_defaults_added=0
 
-_shtab_wb_common_update_cmp_options=(
+_shtab_wb_mcu_fw_updater_update_cmp_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   {-f,--force}"[Force updating all devices and answer \"Yes\" to all questions. (Default\: False)]"
   "--debug[Setting the least loglevel. (Default\: None)]"
@@ -118,9 +118,9 @@ _shtab_wb_common_update_cmp_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_update_cmp_defaults_added=0
+_shtab_wb_mcu_fw_updater_update_cmp_defaults_added=0
 
-_shtab_wb_common_update_fw_options=(
+_shtab_wb_mcu_fw_updater_update_fw_options=(
   "(- : *)"{-h,--help}"[show this help message and exit]"
   "--restore-defaults[Erase all device\'s settings during update. (Default\: False)]"
   {-f,--force}"[Force updating all devices and answer \"Yes\" to all questions. (Default\: False)]"
@@ -135,34 +135,34 @@ _shtab_wb_common_update_fw_options=(
 )
 
 # guard to ensure default positional specs are added only once per session
-_shtab_wb_common_update_fw_defaults_added=0
+_shtab_wb_mcu_fw_updater_update_fw_defaults_added=0
 
 
-_shtab_wb_common() {
+_shtab_wb_mcu_fw_updater() {
   local context state line curcontext="$curcontext" one_or_more='(*)' remainder='(-)*:' default='*::: :->wb-mcu-fw-updater'
 
   # Add default positional/remainder specs only if none exist, and only once per session
-  if (( ! _shtab_wb_common_defaults_added )); then
-    if (( ${_shtab_wb_common_options[(I)${(q)one_or_more}*]} +          ${_shtab_wb_common_options[(I)${(q)remainder}*]} +          ${_shtab_wb_common_options[(I)${(q)default}]} == 0 )); then
-      _shtab_wb_common_options+=(': :_shtab_wb_common_commands' '*::: :->wb-mcu-fw-updater')
+  if (( ! _shtab_wb_mcu_fw_updater_defaults_added )); then
+    if (( ${_shtab_wb_mcu_fw_updater_options[(I)${(q)one_or_more}*]} +          ${_shtab_wb_mcu_fw_updater_options[(I)${(q)remainder}*]} +          ${_shtab_wb_mcu_fw_updater_options[(I)${(q)default}]} == 0 )); then
+      _shtab_wb_mcu_fw_updater_options+=(': :_shtab_wb_mcu_fw_updater_commands' '*::: :->wb-mcu-fw-updater')
     fi
-    _shtab_wb_common_defaults_added=1
+    _shtab_wb_mcu_fw_updater_defaults_added=1
   fi
-  _arguments -C -s $_shtab_wb_common_options
+  _arguments -C -s $_shtab_wb_mcu_fw_updater_options
 
   case $state in
     wb-mcu-fw-updater)
       words=($line[1] "${words[@]}")
       (( CURRENT += 1 ))
-      curcontext="${curcontext%:*:*}:_shtab_wb_common-$line[1]:"
+      curcontext="${curcontext%:*:*}:_shtab_wb_mcu_fw_updater-$line[1]:"
       case $line[1] in
-        flash-file) _arguments -C -s $_shtab_wb_common_flash_file_options ;;
-        recover) _arguments -C -s $_shtab_wb_common_recover_options ;;
-        recover-all) _arguments -C -s $_shtab_wb_common_recover_all_options ;;
-        update-all) _arguments -C -s $_shtab_wb_common_update_all_options ;;
-        update-bl) _arguments -C -s $_shtab_wb_common_update_bl_options ;;
-        update-cmp) _arguments -C -s $_shtab_wb_common_update_cmp_options ;;
-        update-fw) _arguments -C -s $_shtab_wb_common_update_fw_options ;;
+        flash-file) _arguments -C -s $_shtab_wb_mcu_fw_updater_flash_file_options ;;
+        recover) _arguments -C -s $_shtab_wb_mcu_fw_updater_recover_options ;;
+        recover-all) _arguments -C -s $_shtab_wb_mcu_fw_updater_recover_all_options ;;
+        update-all) _arguments -C -s $_shtab_wb_mcu_fw_updater_update_all_options ;;
+        update-bl) _arguments -C -s $_shtab_wb_mcu_fw_updater_update_bl_options ;;
+        update-cmp) _arguments -C -s $_shtab_wb_mcu_fw_updater_update_cmp_options ;;
+        update-fw) _arguments -C -s $_shtab_wb_mcu_fw_updater_update_fw_options ;;
       esac
   esac
 }
@@ -173,9 +173,9 @@ typeset -A opt_args
 
 if [[ $zsh_eval_context[-1] == eval ]]; then
   # eval/source/. command, register function for later
-  compdef _shtab_wb_common -N wb-mcu-fw-updater
+  compdef _shtab_wb_mcu_fw_updater -N wb-mcu-fw-updater
 else
   # autoload from fpath, call function directly
-  _shtab_wb_common "$@"
+  _shtab_wb_mcu_fw_updater "$@"
 fi
 
