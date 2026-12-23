@@ -1,3 +1,11 @@
+wb-mcu-fw-updater (1.19.3) stable; urgency=medium
+
+  * wb_modbus: fix set_baudrate(), set_parity() and set_stopbits() of
+    WBModbusDeviceBase failing with AttributeError: 'dict' object has
+    no attribute '_asdict' (regression since 1.10.8)
+
+ -- Nikolay Korotkiy <nikolay.korotkiy@wirenboard.com>  Wed, 23 Dec 2026 15:20:54 +0400
+
 wb-mcu-fw-updater (1.19.2) stable; urgency=medium
 
   * Fix shell completions being overridden by completions of other tools

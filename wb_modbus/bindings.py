@@ -695,7 +695,7 @@ class WBModbusDeviceBase(MinimalModbusAPIWrapper):
         _validate_param(bd, ALLOWED_BAUDRATES)
         to_write = int(bd / 100)
         self.write_u16(self.COMMON_REGS_MAP["baudrate"], to_write)
-        serial_settings = {"baudrate": bd}
+        serial_settings = self.settings._replace(baudrate=int(bd))
         self._set_port_settings_raw(serial_settings)
 
     def set_parity(self, parity):
@@ -708,7 +708,7 @@ class WBModbusDeviceBase(MinimalModbusAPIWrapper):
         _validate_param(parity, ALLOWED_PARITIES)
         to_write = ALLOWED_PARITIES[parity]
         self.write_u16(self.COMMON_REGS_MAP["parity"], to_write)
-        serial_settings = {"parity": parity}
+        serial_settings = self.settings._replace(parity=parity)
         self._set_port_settings_raw(serial_settings)
 
     def set_stopbits(self, stopbits):
@@ -720,7 +720,7 @@ class WBModbusDeviceBase(MinimalModbusAPIWrapper):
         """
         _validate_param(stopbits, ALLOWED_STOPBITS)
         self.write_u16(self.COMMON_REGS_MAP["stopbits"], stopbits)
-        serial_settings = {"stopbits": stopbits}
+        serial_settings = self.settings._replace(stopbits=int(stopbits))
         self._set_port_settings_raw(serial_settings)
 
     def get_device_signature(self):
